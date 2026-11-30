@@ -188,6 +188,67 @@ D-0199는 **WSL에서 31개를 돌려 갚았다.**
 
 ## 4. 읽을 후보
 
+### 훑은 날 2026-11-30
+- 2026-11-27 · 취향 · 조건부 생성 · http://arxiv.org/abs/2611.37719v1
+  MusicSTAR: Structure-Aware Temporal Attention Routing for Song Generation from a Single Long
+  Caption — Controllable song generation requires specifying not only a song's overall
+  characteristics, but also how they evolve over time
+- 2026-11-27 · 취향 · 조건부 생성 · http://arxiv.org/abs/2611.37668v1
+  SongSculpt: Plan-Conditioned Fine-Grained Song Generation via Structured Temporal Planning —
+  Recent advances in large language models have substantially improved long-form song generation
+- 2026-11-27 · 표현 · http://arxiv.org/abs/2611.37579v1
+  Predicting Sight and Sound for Audio-Visual Perception, World Modeling and Intuitive Physics —
+  Sight and sound provide complementary supervision on a shared time axis
+- 2026-11-26 · 취향 · http://arxiv.org/abs/2611.36734v1
+  Crossfeed: Self-Improving Unified Audio Models across Understanding, Judging, and Generation
+  with Zero External Data — Recent post-training methods have explored ways to improve the audio
+  understanding of large audio language models, but they typically rely on real audio corpora or
+  external models such as audio synthesizers, teachers, an
+- 2026-11-26 · 상징 · http://arxiv.org/abs/2611.36319v1
+  Grammar-Weighted Futures: Modeling Human Expectation with Open Goals — Behavioral and neural
+  evidence suggests that human expectations in language and music are not driven by surface
+  statistics alone: readers and listeners also anticipate how open goals will be completed, as a
+  subject await
+- 2026-11-26 · 조건부 생성 · http://arxiv.org/abs/2611.36091v1
+  TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language
+  Models — TTS-synthesized speech has become a common source of supervision for fine-tuning
+  speech language models
+- 2026-11-26 · 취향 · http://arxiv.org/abs/2611.35660v1
+  Where More Than Which: Distilling Tag-Contrastive Guidance for Non-Verbal Vocalizations — An
+  inline vocalization tag specifies both where a sound should occur and which sound it should be
+- 2026-11-25 · 취향 · http://arxiv.org/abs/2611.33628v1
+  Multi-Modal Causal Disentanglement for Multi-Domain Sequential Audio Recommendation — Modern
+  music platforms expose users to heterogeneous audio content domains such as songs, playlists,
+  and podcasts
+- 2026-11-24 · 조건부 생성 · http://arxiv.org/abs/2611.32458v1
+  VividAudio: Multi-Event Reference-Conditioned Video-to-Audio Generation — Existing video-to-
+  audio (V2A) methods have achieved promising results in synthesizing high-quality audios
+- 2026-11-24 · 표현 · http://arxiv.org/abs/2611.32457v1
+  Do Layer Rankings Survive Silence Trimming? The Silence Shortcut in Frozen WavLM
+  Representations for Audio Deepfake Detection — Layer-wise analyses of frozen self-supervised
+  encoders are used to locate spoofing information in audio deepfake detection
+- 2026-11-23 · 조건부 생성 · http://arxiv.org/abs/2611.31462v1
+  MADlibs: Analyzing the Distribution of Generative Music — What music can a text-to-music model
+  actually make? The answer to this question has consequences for individual creators,
+  communities, and musical culture more broadly
+- 2026-11-23 · 상징 · http://arxiv.org/abs/2611.30049v1
+  AIRPiano: Piano Score Following with Tabletop Hand Gestures — AIRPiano aims to bring sound to
+  the common practice of rehearsing piano music on a tabletop
+- 2026-11-23 · 표현 · http://arxiv.org/abs/2611.29871v1
+  Which Layer to Trust? Layer Selection in Frozen Speech Encoders for Singing-Voice Deepfake
+  Detection under Signal Corruption — Frozen self-supervised speech encoders have been
+  frequently used for audio deepfake detection
+- 2026-11-22 · 조건부 생성 · http://arxiv.org/abs/2611.29475v1
+  Music Circuit: Trace and Control Style Dynamics in Large Music Generation Model — Musical
+  style, a global attribute that functions throughout a whole piece, is a lever widely used by
+  users in modern large music generation models
+- 2026-11-22 · 상징 · http://arxiv.org/abs/2611.29375v1
+  MusicListenBench: Can Audio LLMs Hear the Difference Yet? — Audio large language models (LLMs)
+  are typically evaluated on song genre, mood, and instrumentation
+- 2026-11-22 · 상징 · http://arxiv.org/abs/2611.29225v1
+  IteraSong: LLM-Guided Iterative Symbolic Music Creation in a Web DAW — Music creation is
+  inherently iterative, yet many symbolic generation systems still center on producing or
+  regenerating isolated outputs
 ### 훑은 날 2026-11-23
 - 2026-11-20 · 표현 · http://arxiv.org/abs/2611.27784v1
   Neural Defend ARCAS 290M: A Robust Foundation Model for AI-Generated Audio Detection — Voice
