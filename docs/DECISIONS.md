@@ -39170,3 +39170,61 @@ main의 `HEAD`가 봇 스쿼시에서 D-0478로 바뀌자 `ours()`가 참이 되
     `core/tests/unit/test_patch_gate.py::test_합본_커밋이면_화면이_합본이라_적는다`
 
 자료  해당 없음
+
+---
+
+## D-0482. **봇이 pytest 상한을 넓혀 9.2.0을 다시 실었다** — 상한은 봇이 읽는 자리에도 적고, 두 곳을 센다 · semver 경보 하나
+
+- **배경**: Dependabot PR #23(15건 묶음)의 CI에서 `test_무리로_묶으면_한_워커로_간다`가
+  `흩어졌다: ['gw3', 'gw1', 'gw0']`로 울었다. **D-0475와 같은 울음이다.** 그 PR이
+  `pytest` 9.1.1 → 9.2.0을 실었다(봇 기록 `Updating pytest from 9.1.1 to 9.2.0`).
+  같은 날 경보 #77(`semver` ReDoS, GHSA-3qgw-g8j9-rcg4)이 떴다.
+
+### 하나. 시험이 옳다 — 상한이 봇에 안 읽혔다
+
+D-0475는 상한을 `pyproject.toml`에만 걸었다. **봇은 `<`를 금지선이 아니라 고쳐 쓸
+줄로 읽는다** — 같은 PR이 `fastapi>=0.115`의 하한도 제 손으로 고쳐 썼다. D-0342가
+*«거부한 판단은 봇이 읽는 자리에 적어야 막힌다»*고 적어 놓고, **그 자리를 결정 기록만
+떠올렸다.** 매니페스트도 봇이 고쳐 쓰는 자리다.
+
+재현(격리 나무, 표식은 저장소 훅이 붙인다 · 채움 40 · `-n 6 --dist loadgroup`):
+
+| pytest | xdist | 무리의 셋이 간 워커 |
+|---|---|---|
+| 9.1.1 | 3.8.0 | gw0 · gw0 · gw0 |
+| 9.2.0 | 3.8.0 | gw0 · gw1 · gw5 |
+
+원인도 짚었다. pytest 9.2가 `Node._nodeid`를 없애고 `nodeid`를 `_id`(`NodeId`) 위의
+속성으로 바꿨다. xdist 3.8.0 `remote.py`는 여전히 `item._nodeid = f"{nodeid}@{무리}"`를
+쓴다 — **아무도 안 읽는 칸에 쓴다.** xdist 최신은 여전히 3.8.0이다.
+
+### 둘. 한 것
+
+1. `.github/dependabot.yml` uv 블록: `pytest >=9.2` · `prefect >=4` · `mlflow-skinny >=4`를
+   `ignore`에 적었다. 뒤 둘은 **아직 안 터졌다** — 같은 길로 넘어갈 상한이라 같이 막는다.
+2. `test_dependabot_ceilings.py`: 매니페스트의 `<상한`마다 **같은 판**의
+   `versions: [">=상한"]`가 있는지, 그리고 반대로 상한이 풀렸는데 봇만 막고 있는 이름이
+   없는지 본다. 붙이고 **먼저 빨강을 봤다** — `>=9.2`를 `>=9.3`으로 바꾸자 `{'pytest': '9.2'}`로 울었다.
+3. `uv lock --upgrade-package semver`: 3.1.0 → **3.2.0**(고친 판은 3.1.3부터). `prefect`의
+   꼬리다. 락 diff 3줄.
+
+### 셋. 노출 — semver
+
+`bump_build()`가 공격자 문자열을 받을 때만 닿는다. `core/hathor`와 `tools`에 `semver`는
+**한 글자도 없다**(실측). 노출 0이고, 올린 이유는 D-0476과 같다 — **빈 탭이 관문이다.**
+
+- **결과**: 봇 설정 6줄 · 시험 하나 · 락 3줄. 제품 코드 0줄.
+- **남기는 것**: PR #23은 pytest 9.2.0을 실은 채로 열려 있다. 이 커밋이 들어간 뒤
+  `@dependabot recreate`로 다시 받아야 상한이 반영된다. 경보가 닫히는지는 깃허브가 다시
+  훑어야 안다 (GR-0.5). 봇의 `prefect` 갱신 오류(`prefect 3.9.5`가 `fastapi<0.151`을
+  요구하는데 봇이 하한을 0.165로 올림)는 **봇 안에서 난 충돌**이고 손대지 않았다.
+- **이 수는 내 컨테이너에서 쟀다. 리전에서 잰 것이 아니다.**
+
+재현
+    cd core && uv run pytest tests/unit/test_dependabot_ceilings.py tests/unit/test_gate_isolation.py -q
+    cd core && uv lock --upgrade-package semver
+
+강제자
+    `core/tests/unit/test_dependabot_ceilings.py::test_매니페스트의_상한은_봇도_넘지_않는다`
+
+자료  해당 없음

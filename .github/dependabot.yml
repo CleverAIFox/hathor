@@ -33,6 +33,15 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "transformers"
         update-types: ["version-update:semver-major"]
+      # **`pyproject.toml`의 상한(`<`)은 여기에도 적는다** (D-0482). 봇은 상한을 넓혀서
+      # 올린다 — D-0475가 `pytest<9.2`를 걸었는데 PR #23이 9.2.0을 다시 실었다.
+      # `test_dependabot_ceilings.py`가 두 곳이 한 벌인지 본다.
+      - dependency-name: "pytest"
+        versions: [">=9.2"]
+      - dependency-name: "mlflow-skinny"
+        versions: [">=4"]
+      - dependency-name: "prefect"
+        versions: [">=4"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
