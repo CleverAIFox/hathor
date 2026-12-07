@@ -10,42 +10,42 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "mutagen>=1.48.1",
     # 도메인 포트가 파형·임베딩 타입에 쓴다 (D-0021). 선택적일 수 없다.
-    "numpy>=2.5.3",
+    "numpy>=2.5.5",
 ]
 
 [project.optional-dependencies]
 music = [
   "mutagen>=1.47",
-  "numpy>=2.5.3",
+  "numpy>=2.5.5",
 ]
 # 리전(GPU)에서만 설치한다. 광인사는 코드 작성용이며 2GB를 받을 이유가 없다.
 # 구현체가 메서드 안에서 임포트하므로 없어도 모듈 임포트와 게이트가 돈다.
 gpu = [
-  "torch>=2.14.0",
+  "torch>=2.15.0",
   "demucs>=4.0",
-  "transformers>=5.17.0",
+  "transformers>=5.26.0",
   "scipy>=1.18.1",
   # **MusicFM이 요구한다** (D-0414). 저자 코드의 `modules/features.py`가 `MelSTFT`에서
   # 들인다 — 실물 첫 실행이 `ModuleNotFoundError: torchaudio`로 떨어졌다.
   # **우리 코드는 안 부른다**, 그래서 들여온 코드의 의존성이 여기 서는 것이 맞다.
-  "torchaudio>=2.11.0",
+  "torchaudio>=2.11.1",
   # 음고 추적 (D-0203). `numba`·`scikit-learn`이 딸려 오므로 가볍지 않지만,
   # CQ 격자 argmax는 **음고 추적이 아니라 우세 격자 찾기**이며 옥타브 오류를
   # 거르지 못한다. 실측으로 곡당 8초라 감당된다.
-  "librosa>=1.0",
+  "librosa>=1.0.1",
 ]
 api = [
-  "fastapi>=0.115",
-  "uvicorn[standard]>=0.54.0",
-  "sqlalchemy>=2.1.1",
-  "psycopg[binary]>=3.3.6",
-  "pydantic-settings>=2.6",
+  "fastapi>=0.165.1",
+  "uvicorn[standard]>=0.55.0",
+  "sqlalchemy>=2.1.9",
+  "psycopg[binary]>=3.3.9",
+  "pydantic-settings>=2.16.4",
 ]
 
 [dependency-groups]
 dev = [
-  "ruff>=0.16.9",
-  "mypy>=2.3.1",
+  "ruff>=0.17.6",
+  "mypy>=2.4.1",
   # 9.2 미만으로 묶는다 (D-0475). xdist의 `--dist loadgroup`은 nodeid에 무리 이름을 붙여
   # 한 워커로 묶는데, pytest 9.2가 그 변형을 안 받는다 — GPU 시험 무리가 조용히 흩어진다.
   # 상류: https://github.com/pytest-dev/pytest/issues/15303 ·
@@ -56,7 +56,7 @@ dev = [
   "pytest-cov>=6.0",
   # 시험을 코어 수만큼 갈라 돈다 (D-0238). 직렬 181초가 2코어에서 100초다.
   "pytest-xdist>=3.6",
-  "import-linter>=2.15",
+  "import-linter>=2.17",
   "pip-audit>=2.7",
   # 워크플로 린트 (D-0225). YAML 문법 너머 — 표현식 · 액션 참조 · 러너 라벨 · 셸 인젝션.
   "actionlint-py>=1.7.12.25",
@@ -76,15 +76,18 @@ docs = [
 # 없이 돈다. 서버는 Compose `ml` 프로파일이다. 클라이언트와 서버 이미지(`docker/mlflow`)의
 # 주 버전을 맞춘다. 2.x는 `packaging`을 24로 끌어내려 3으로 간다.
 mlops = [
-  "mlflow-skinny>=3.0,<4",
-  "prefect>=3.8.7,<4",
+  "mlflow-skinny>=3.18.0,<4",
+  "prefect>=3.9.6,<4",
 ]
 
-# 잠금을 리눅스 x86_64 하나로 푼다 (D-0227). 도는 곳이 WSL · CI · 데브 컨테이너 셋이고 전부
-# 리눅스다. 안 좁히면 uv가 macOS · 윈도 · 미래 파이썬까지 한 잠금에 풀고, demucs 4.1이 macOS
+# 잠금을 도는 곳만 푼다 (D-0227). 리눅스 x86_64(WSL · CI · 데브 컨테이너 · 리전)와 맥 arm64
+# (빌더 · D-0483). 맥에서 막히자 둘째 칸을 더했다 — 판은 하나도 안 바뀌었다. 안 좁히면 uv가 macOS · 윈도 · 미래 파이썬까지 한 잠금에 풀고, demucs 4.1이 macOS
 # x86_64에서 numpy<2를 요구해 Dependabot 갱신이 통째로 죽었다 — 우리가 안 도는 칸 때문에.
 [tool.uv]
-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
 
 [build-system]
 requires = ["hatchling"]

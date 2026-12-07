@@ -39228,3 +39228,191 @@ D-0475는 상한을 `pyproject.toml`에만 걸었다. **봇은 `<`를 금지선�
     `core/tests/unit/test_dependabot_ceilings.py::test_매니페스트의_상한은_봇도_넘지_않는다`
 
 자료  해당 없음
+
+---
+
+## D-0483. **빌더가 맥으로 바뀌었다** — 잠금에 맥 arm64 칸 · 렌더러 못 dot 16.1.2 · filelock 경보 30건
+
+- **배경**: D-0482를 붙인 main에서 `gate / quality`가 `render_proposal.py --check`로 울었다
+  (html·docx가 정본 `34bb27432315`와 다르다). 그는 노트북을 초기화해 WSL이 없고
+  **이제 맥(Apple 실리콘 · macOS 27)에서 빌드한다.** 같은 날 `filelock` 경보 30건(#78 ~ #106)이 떴다.
+
+### 하나. 산출물을 낼 기기가 없었다
+
+D-0482는 `# hathor-after: proposal`을 달고 나갔다. 받는 기기가 그것을 돌리지 못한 채
+들어갔고, 관문이 정확히 그것을 물었다. **패치는 옳고 빌더가 비었다.**
+
+### 둘. 맥에서 벽이 둘이었다 — 첫 판은 하나만 봤다
+
+이 결정의 첫 판은 렌더러 못만 옮겼다. 그가 맥에서 붙이자 **그 앞에서** 막혔다:
+
+```text
+make setup / make proposal
+The current Python platform is not compatible with the lockfile's supported environments
+```
+
+D-0227이 잠금을 리눅스 x86_64 하나로 좁혔고, D-0391 무렵 기록이 이미 적어 두었다 —
+*«맥북은 arm64이고 `environments`가 x86_64 하나다 … 이 판에서 손대지 않았다.»*
+**남긴 줄을 읽고도 맥으로 옮기는 판에서 안 집었다.** 그 기기에서 `uv`를 한 번도 안 돌렸다.
+
+| 벽 | 고침 |
+|---|---|
+| `[tool.uv] environments`에 맥 칸이 없다 | `sys_platform == 'darwin' and platform_machine == 'arm64'`를 더하고 다시 잠근다 |
+| `RENDERERS = {"dot": "14.1.2"}` — 예전 기기 | 16.1.2. 그의 맥 `dot -V`: `graphviz version 16.1.2 (20261121.0218)` |
+
+다시 잠근 결과(실측): **219건 중 판이 바뀐 것 0.** 바뀐 것은 CUDA 계열
+(`cuda-bindings` · `nvidia-*-cu13` · `triton`)에 `sys_platform == 'linux'` 표식이 붙은 것뿐이다.
+D-0227이 피하려던 칸은 **맥 x86_64**의 demucs 제약이었고, arm64 칸은 그것을 안 연다.
+윈도와 맥 x86_64는 여전히 닫혀 있다. `test_잠금은_도는_곳만_푼다`를 두 칸 목록으로 고쳤고,
+맥 줄을 지우면 운다(실측).
+
+### 셋. filelock
+
+4.2.7 → **4.3.3**. 경보 대부분이 «4.3.0 미만»이다. `torch`·`huggingface-hub`·`cachecontrol`의
+꼬리이고 `core/hathor`·`tools`·시험에는 한 글자도 없다(실측). 공격 면은 공유 디렉터리의
+다른 사용자인데 이 저장소는 1인 기기에서 돈다 — 노출 0. 올린 이유는 D-0476과 같다.
+
+- **결과**: 잠금 칸 하나 · 강제자 하나 고침 · 못 한 줄 · 락 재생성(판 변화 0). 제품 코드 0줄.
+- **남기는 것**: 맥에서 `uv sync`가 **실제로 끝까지 까는지** 안 쟀다 — 해가 풀리는 것까지만
+  봤다. 그림 28장이 16.1.2로 다시 그려진다. 14.1.2와 얼마나 다른지 **안 쟀다.**
+- **이 수는 내 컨테이너에서 쟀다. 리전에서 잰 것이 아니다.**
+
+재현
+    dot -V
+    cd core && uv lock && uv run pytest tests/unit/test_hygiene.py -k 잠금 -q
+
+강제자
+    `core/tests/unit/test_hygiene.py::test_잠금은_도는_곳만_푼다`
+
+자료  해당 없음
+
+---
+
+## D-0484. **맥 빌더의 전제를 `make doctor`가 묻는다** — 손으로 찾은 넷 · `setup`이 맥을 안다 · 월요일 배선은 낡은 main을 쟀다
+
+- **배경**: D-0483을 그의 맥(Apple 실리콘 · macOS 27)에 붙이고 `make check`가 통과했다(커버리지
+  90.13%). 거기까지 **네 가지를 하나씩 터진 뒤에** 찾았다. `make setup`은 WSL만 가정해 패치
+  폴더와 음원 루트를 못 찾았다. 같은 날 정기 `wiring`이 «안 운 배선 3곳»으로 울었다.
+
+### 하나. 전제 넷 — 문서가 아니라 `doctor`에 둔다
+
+| 도구 | 터진 자리 |
+|---|---|
+| Rosetta 2 | `pypandoc-binary` arm64 휠에 든 pandoc이 x86_64다 |
+| bash 4+ | macOS 기본 3.2에 `declare -A`가 없다 (`tools/make_patch.sh` 등) |
+| ffmpeg | 시험이 `PATH`의 ffmpeg를 전제한다 |
+| graphviz 16.1.2 | 렌더러 못 (D-0483) |
+
+문서에 적을지 `doctor`에 넣을지를 그가 물었다. **`doctor`다.** D-0067이 이미 답했다 —
+*«규칙이 없어서가 아니라 확인하는 것이 없어서다.»* 위치 규약도 문서에 있었고 두 기기가 다
+어겼다. 다음 기기를 세울 때 사람이 치는 것은 `make doctor` 하나다.
+
+`builder_tools.builder_findings`가 넷을 본다. ffmpeg · bash · Rosetta는 **고칠 것**(종료 1),
+graphviz는 **적어 둔다** — 리전(GPU) 기기는 제출본을 안 굽기 때문이다. 못은 `proposal_source.py`
+**한 곳에서 읽는다**(D-0043). `make sync`는 이미 `doctor`가 「설치 프로파일」로 보던 것이라 더하지 않았다.
+
+### 둘. `setup`이 맥을 안다
+
+| | WSL | 맥 |
+|---|---|---|
+| 패치 폴더 | `/mnt/c/Users/<사용자>/Downloads` | `~/Downloads` |
+| 음원을 훑는 곳 | `/mnt/*` (C 제외) | `/Volumes/*` (Macintosh HD 제외) · `~/Music` |
+
+`/Volumes/Macintosh HD`는 `/`로 가는 링크라 이름으로 먼저 거른다 — 안 거르면 디스크 전체를
+훑는다. **그의 음원이 어디 있는지는 모른다.** 둘 중 어디에도 없으면 `setup`이 여전히 비워
+두고, `.env`에 손으로 적는다.
+
+### 셋. 월요일 `wiring` — 고칠 것이 없었다
+
+«안 운 배선 3곳»(`render_proposal:docx_text` · `ship:only_flags` · `ship:blocked`)과 «미리 빨간
+시험이 있는 도구 14개»는 **같은 원인**이다. 월요일 09:10 KST 정기 전수가 돈 main은 D-0482만
+들어가 **제출본이 낡은** 판이었다. 그 자리를 겨누는 시험이 이미 빨갰으니 끊어도 더 울 것이
+없었다 — D-0359가 적은 그대로다.
+
+| main | `render_proposal` 미리 빨간 시험 | `docx_text()` 끊음 |
+|---|---|---|
+| D-0482 (제출본 낡음) | 5 | **안 울었다** |
+| D-0483 | **0** | 울었다 (1건) |
+
+(내 컨테이너. 러너는 3이었다 — `dot` 판이 다르다.) 코드는 안 고친다. **D-0483이 들어간 main에서
+`wiring`을 손으로 한 번 돌리면 닫힌다.**
+
+### 넷. `papers/2026-12-07`의 0초 실패 — 못 쟀다
+
+ci · codeql이 **둘 다 0초**에 죽었다. 잡이 한 줄도 안 돌았다는 뜻이고 코드 탓일 수 없다.
+같은 시각(00:10 UTC)에 `wiring` 전수가 72분을 태우고 있었다. 의심은 계정 쪽(Actions 사용량 ·
+지출 한도)이지만 **그 화면을 못 봤다** (GR-0.5). 실패한 잡의 주석 한 줄이 원인을 가른다.
+
+- **결과**: `builder_tools.py` 새 모듈 · `doctor` 한 절 · `paths.default_patch_dir` · 맥 훑기 ·
+  시험 9건.
+- **남기는 것**: 맥 `doctor` 출력을 그의 기기에서 안 봤다. `~/Music`이 아닌 곳(외장 하위 깊은
+  곳 · iCloud)에 음원이 있으면 못 찾는다.
+- **이 수는 내 컨테이너에서 쟀다. 리전에서 잰 것이 아니다.**
+
+재현
+    make doctor
+    cd core && uv run pytest tests/unit/test_builder_tools.py tests/unit/test_paths.py -q
+    gh workflow run wiring.yml
+
+강제자
+    `core/tests/unit/test_builder_tools.py::test_맥의_기본_bash_3판은_고칠_것이다`
+
+자료  해당 없음
+
+---
+
+## D-0485. **전역 훅 모델을 접는다** — 저장소 훅을 git이 직접 부르고 `doctor`가 그것을 인정한다 · `setup`의 모순 한 줄
+
+- **배경**: D-0484를 붙인 맥에서 `make doctor`가 훅 둘(`pre-commit` · `credential-check`)을
+  «없다»고 찍었다. 그 기기에서는 `make apply`의 커밋이 저장소 훅 25개 검사를 다 거쳤다.
+  같은 화면에서 `make setup`은 `HATHOR_PATCH_DIR=…`를 썼다고 찍고 바로 아래에 «이미 있어
+  두었다»고 찍었다.
+
+### 하나. 거짓 경보 둘 — 원인은 셋이었다
+
+| | 무엇 |
+|---|---|
+| 내 안내 | D-0483에서 `git config core.hooksPath .githooks`(로컬)를 치게 했다. 규약은 전역 `~/.githooks`였다 (D-0128 · D-0440) |
+| `doctor`의 셈 | 상대 경로를 **`core/` 기준**으로 풀었다. git은 저장소 루트 기준으로 푼다 — 멀쩡한 훅을 「없다」고 찍었다 |
+| 전역 훅 | 버전 관리가 안 됐다. 노트북을 초기화하며 원본이 사라졌고, 맥에는 처음부터 없었다 (D-0425 무렵 기록) |
+
+### 둘. 전역 훅을 되살리지 않는다
+
+전역 훅이 hathor에 해 주던 일은 둘이다 — **자격증명 검사**와 **저장소 훅 호출.** 둘 다
+저장소 훅 안에 이미 있다: 호출은 git이 직접 하고, 자격증명은 「비밀정보」(`check_secrets`)가
+든다. D-0440이 *«전역 훅 자체는 hathor가 안 든다»*고 정한 것은 맞았다 — 그런데 그 결론이
+**「아무도 안 든다」**가 됐고, 기기를 바꿀 때마다 사라졌다.
+
+| 안 | 판정 |
+|---|---|
+| (1) 전역 훅 원본을 다시 쓴다 | **기각.** 원본이 없다. 기억으로 쓰면 그것은 새 훅이다 |
+| (2) hathor가 전역 훅 사본을 든다 | **기각.** 네 저장소의 기기 설정을 한 저장소가 든다 (D-0043) |
+| (3) **저장소 훅을 직접 건다** | **채택.** 버전 관리되는 것만 남는다 |
+
+### 셋. 바꾼 것
+
+- `doctor.hooks_folder`: 상대 `hooksPath`를 저장소 루트 기준으로 푼다. `.githooks`이면
+  **저장소 훅**으로 보고 `pre-commit` 하나만 묻는다. 전역 → 저장소 «도달» 탐침은 안 돈다 —
+  전역이 없는데 「전역 → 저장소」를 찍으면 거짓이다. 전역 훅을 쓰는 기기는 종전 그대로다.
+- 미설정 안내를 `git config core.hooksPath .githooks`로 바꿨다. `.githooks/pre-commit`의
+  머리 주석도 같이.
+- `setup`: 「이미 있다」를 `key in current`가 아니라 **값이 차 있는가**로 센다. `.env.example`에서
+  복사된 빈 칸을 「이미 있다」로 셌다.
+
+새 시험 셋. 고치기 전 코드에서 둘이 운다(실측) — 남은 하나는 `hooks_folder` 자체의 셈이다.
+
+- **결과**: `doctor` 한 절 · `setup` 한 줄 · 저장소 훅 주석 · 시험 셋. 제품 코드 0줄.
+- **남기는 것**: 다른 세 저장소의 자격증명 검사는 hathor 일이 아니라 손대지 않았다. **음원
+  루트는 여전히 비어 있다** — 이 맥에 음원이 있는지부터 모른다. 리전에서만 ingest를
+  돌린다면 빌더에서 그 칸은 영영 「고칠 것」으로 남고, 늘 빨간 `doctor`는 안 본다 (D-0129).
+  다음 판의 질문이다.
+- **이 수는 내 컨테이너에서 쟀다. 리전에서 잰 것이 아니다.**
+
+재현
+    git config core.hooksPath .githooks && make doctor
+    cd core && uv run pytest tests/unit/test_paths.py -k "hooksPath or credential or 빈_칸" -q
+
+강제자
+    `core/tests/unit/test_paths.py::test_저장소_훅을_직접_걸면_credential_check를_안_묻는다`
+
+자료  해당 없음
