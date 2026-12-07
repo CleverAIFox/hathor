@@ -188,6 +188,55 @@ D-0199는 **WSL에서 31개를 돌려 갚았다.**
 
 ## 4. 읽을 후보
 
+### 훑은 날 2026-12-07
+- 2026-12-04 · 조건부 생성 · http://arxiv.org/abs/2612.06959v1
+  ChainSep: Iterative Sound Separation by Leveraging Aggregated Acoustic Information — Text-
+  queried universal sound separation has recently emerged as a flexible way to isolate target
+  sound events from complex mixtures
+- 2026-12-03 · 평가 · http://arxiv.org/abs/2612.06005v1
+  Perceptually-Driven Tuning of the Open Binaural Renderer — This paper presents a methodology
+  for extensive evaluation and tuning of the Open Binaural Renderer (OBR) library, developed for
+  Eclipsa Audio, a spatial audio container based on the Immersive Audio Model and Format (IAM
+- 2026-12-03 · 조건부 생성 · http://arxiv.org/abs/2612.05671v1
+  EmoPilot: Label-Free Emotion Cue Prediction for Zero-Shot Text-to-Speech — Modern zero-shot
+  text-to-speech (TTS) systems can clone a speaker from a short reference prompt
+- 2026-12-02 · 취향 · http://arxiv.org/abs/2612.04554v1
+  Differentiating a Biophysically Plausible Model of the Auditory System — The human auditory
+  system effortlessly processes signals across nearly 100 dB of dynamic range, utilizing
+  mechanical and electrical mechanisms that adapt wide-range audio into low-dynamic-range neural
+  spike trains
+- 2026-12-02 · 상징 · http://arxiv.org/abs/2612.04163v1
+  FrankenAMT: A deformed transformer-classifier for symbolic beat tracking — Beat and downbeat
+  trackers for symbolic music are usually trained with beat labels, mostly on piano performances
+- 2026-12-02 · 조건부 생성 · http://arxiv.org/abs/2612.03694v1
+  AcouSplat: Feed-Forward Acoustic Gaussian Fields for Novel-View Binaural Synthesis — Novel-
+  view acoustic synthesis (NVAS) generates binaural audio at unseen listener poses from sparse
+  observations
+- 2026-12-01 · 취향 · 조건부 생성 · http://arxiv.org/abs/2612.01638v1
+  MiguMusic V1.0: Full-Song Generation and Rearrangement via Dual-Codebook Modeling and Cascaded
+  Acoustic Refinement — Full-song generation from lyrics and style descriptions requires audio
+  tokens that are predictable over long sequences yet retain enough acoustic detail for high-
+  fidelity stereo synthesis
+- 2026-12-01 · 상징 · http://arxiv.org/abs/2612.01613v1
+  Mureka-Synth: Unified Zero-Shot Synthesis of Singing Voices and Instruments — Score-driven
+  neural synthesizers for singing voices and solo instruments have evolved as separate pipelines
+- 2026-12-01 · 표현 · http://arxiv.org/abs/2612.01575v1
+  Xing-Audio4.0-ASR Technical Report — Traditional Automatic Speech Recognition (ASR) focuses
+  primarily on verbatim transcription, limiting its ability to support text normalization,
+  disfluency removal, dialect translation, and contextual adaptation
+- 2026-12-01 · 표현 · http://arxiv.org/abs/2612.00731v1
+  Auto-BiRQ: Automatic Self-Label Selection Bilevel Random Quantization for Speech SSL — Speech
+  is a rich signal, and labeled audio-text pairs are costly to obtain, making self-supervised
+  learning essential for scalable speech representation learning
+- 2026-11-30 · 취향 · http://arxiv.org/abs/2612.00553v1
+  Aria-Structure: Methods for Structural Reasoning in Music — We introduce Aria-Structure, a
+  multi-turn musical system that allows users to interact with music models in a chat-like
+  format: users supply a prompt (on a piano), the model generates completions, and then, the
+  users can
+- 2026-11-30 · 평가 · http://arxiv.org/abs/2612.00226v1
+  Finite-Corpus Bias in Extrapolated Fréchet Audio Distance — Fréchet Audio Distance (FAD) uses
+  finite collections of audio embeddings, and FAD$_\infty$ extrapolates scores to reduce sample-
+  size bias
 ### 훑은 날 2026-11-30
 - 2026-11-27 · 취향 · 조건부 생성 · http://arxiv.org/abs/2611.37719v1
   MusicSTAR: Structure-Aware Temporal Attention Routing for Song Generation from a Single Long
