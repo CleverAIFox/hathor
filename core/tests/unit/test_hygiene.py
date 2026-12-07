@@ -6,6 +6,7 @@ import ast
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -185,18 +186,21 @@ def test_스모크는_라벨을_다_가진_켜진_러너가_있어야_건다() -
 
 
 def test_잠금은_도는_곳만_푼다() -> None:
-    """**D-0227의 강제자.** macOS 칸의 demucs 제약이 봇 갱신을 통째로 죽였다.
+    """**D-0227의 강제자.** macOS x86_64 칸의 demucs 제약이 봇 갱신을 통째로 죽였다.
 
-    도는 곳은 WSL · CI · 데브 컨테이너 — 전부 리눅스 x86_64다. 안 도는 칸을 풀면 거기 제약이
-    우리 갱신을 막는다.
+    도는 곳은 리눅스 x86_64(WSL · CI · 데브 컨테이너 · 리전)와 **맥 arm64(빌더 · D-0483)**다.
+    안 도는 칸 — 맥 x86_64 · 윈도 — 을 풀면 거기 제약이 우리 갱신을 막는다.
     """
-    project = (ROOT / "core" / "pyproject.toml").read_text(encoding="utf-8")
-    assert (
-        "environments = [\"sys_platform == 'linux' and platform_machine == 'x86_64'\"]" in project
-    )
+    project = tomllib.loads((ROOT / "core" / "pyproject.toml").read_text(encoding="utf-8"))
+    assert project["tool"]["uv"]["environments"] == [
+        "sys_platform == 'linux' and platform_machine == 'x86_64'",
+        "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    ]
     lock = (ROOT / "core" / "uv.lock").read_text(encoding="utf-8")
     head = lock.split("[[package]]", 1)[0]
-    assert "darwin" not in head and "win32" not in head
+    assert "win32" not in head
+    mac = "platform_machine == 'arm64' and sys_platform == 'darwin'"
+    assert "darwin" not in head.replace(mac, "")
 
 
 def test_러너_등록은_다시_쳐도_된다() -> None:

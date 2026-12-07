@@ -39228,3 +39228,60 @@ D-0475는 상한을 `pyproject.toml`에만 걸었다. **봇은 `<`를 금지선�
     `core/tests/unit/test_dependabot_ceilings.py::test_매니페스트의_상한은_봇도_넘지_않는다`
 
 자료  해당 없음
+
+---
+
+## D-0483. **빌더가 맥으로 바뀌었다** — 잠금에 맥 arm64 칸 · 렌더러 못 dot 16.1.2 · filelock 경보 30건
+
+- **배경**: D-0482를 붙인 main에서 `gate / quality`가 `render_proposal.py --check`로 울었다
+  (html·docx가 정본 `34bb27432315`와 다르다). 그는 노트북을 초기화해 WSL이 없고
+  **이제 맥(Apple 실리콘 · macOS 27)에서 빌드한다.** 같은 날 `filelock` 경보 30건(#78 ~ #106)이 떴다.
+
+### 하나. 산출물을 낼 기기가 없었다
+
+D-0482는 `# hathor-after: proposal`을 달고 나갔다. 받는 기기가 그것을 돌리지 못한 채
+들어갔고, 관문이 정확히 그것을 물었다. **패치는 옳고 빌더가 비었다.**
+
+### 둘. 맥에서 벽이 둘이었다 — 첫 판은 하나만 봤다
+
+이 결정의 첫 판은 렌더러 못만 옮겼다. 그가 맥에서 붙이자 **그 앞에서** 막혔다:
+
+```text
+make setup / make proposal
+The current Python platform is not compatible with the lockfile's supported environments
+```
+
+D-0227이 잠금을 리눅스 x86_64 하나로 좁혔고, D-0391 무렵 기록이 이미 적어 두었다 —
+*«맥북은 arm64이고 `environments`가 x86_64 하나다 … 이 판에서 손대지 않았다.»*
+**남긴 줄을 읽고도 맥으로 옮기는 판에서 안 집었다.** 그 기기에서 `uv`를 한 번도 안 돌렸다.
+
+| 벽 | 고침 |
+|---|---|
+| `[tool.uv] environments`에 맥 칸이 없다 | `sys_platform == 'darwin' and platform_machine == 'arm64'`를 더하고 다시 잠근다 |
+| `RENDERERS = {"dot": "14.1.2"}` — 예전 기기 | 16.1.2. 그의 맥 `dot -V`: `graphviz version 16.1.2 (20261121.0218)` |
+
+다시 잠근 결과(실측): **219건 중 판이 바뀐 것 0.** 바뀐 것은 CUDA 계열
+(`cuda-bindings` · `nvidia-*-cu13` · `triton`)에 `sys_platform == 'linux'` 표식이 붙은 것뿐이다.
+D-0227이 피하려던 칸은 **맥 x86_64**의 demucs 제약이었고, arm64 칸은 그것을 안 연다.
+윈도와 맥 x86_64는 여전히 닫혀 있다. `test_잠금은_도는_곳만_푼다`를 두 칸 목록으로 고쳤고,
+맥 줄을 지우면 운다(실측).
+
+### 셋. filelock
+
+4.2.7 → **4.3.3**. 경보 대부분이 «4.3.0 미만»이다. `torch`·`huggingface-hub`·`cachecontrol`의
+꼬리이고 `core/hathor`·`tools`·시험에는 한 글자도 없다(실측). 공격 면은 공유 디렉터리의
+다른 사용자인데 이 저장소는 1인 기기에서 돈다 — 노출 0. 올린 이유는 D-0476과 같다.
+
+- **결과**: 잠금 칸 하나 · 강제자 하나 고침 · 못 한 줄 · 락 재생성(판 변화 0). 제품 코드 0줄.
+- **남기는 것**: 맥에서 `uv sync`가 **실제로 끝까지 까는지** 안 쟀다 — 해가 풀리는 것까지만
+  봤다. 그림 28장이 16.1.2로 다시 그려진다. 14.1.2와 얼마나 다른지 **안 쟀다.**
+- **이 수는 내 컨테이너에서 쟀다. 리전에서 잰 것이 아니다.**
+
+재현
+    dot -V
+    cd core && uv lock && uv run pytest tests/unit/test_hygiene.py -k 잠금 -q
+
+강제자
+    `core/tests/unit/test_hygiene.py::test_잠금은_도는_곳만_푼다`
+
+자료  해당 없음
