@@ -235,6 +235,11 @@ BOT = "github-actions[bot]"
 `test_patch_gate.py::test_봇_이름이_워크플로와_같다`가 둘을 대조한다.
 """
 
+BOTS = (BOT, "dependabot[bot]")
+"""`HEAD`를 쓸 수 있는 봇 (D-0486). Dependabot PR을 스쿼시로 합치면 작성자가
+`dependabot[bot]`이다 — `BOT` 하나만 봐서 #24를 합친 main이 «우리 패치»로 잡혀 빨개졌다.
+"""
+
 
 def bot_head() -> bool:
     """`HEAD`를 **봇이 썼나** (D-0436).
@@ -251,7 +256,7 @@ def bot_head() -> bool:
         timeout=60,
         check=False,
     )
-    return done.stdout.strip() == BOT
+    return done.stdout.strip() in BOTS
 
 
 def ours() -> bool:
@@ -327,7 +332,7 @@ def main() -> int:
     elif merged_head():
         ran = "뽑기 **건너뜀**(합본 커밋 — PR 빌드다 · D-0426)"
     elif bot_head():
-        ran = f"뽑기 **건너뜀**({BOT}가 쓴 커밋이다 · D-0436)"
+        ran = f"뽑기 **건너뜀**(봇이 쓴 커밋이다 — {' · '.join(BOTS)} · D-0436)"
     else:
         ran = "뽑기 실측 1판"
     print(

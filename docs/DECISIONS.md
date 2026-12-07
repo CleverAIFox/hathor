@@ -39416,3 +39416,41 @@ ci · codeql이 **둘 다 0초**에 죽었다. 잡이 한 줄도 안 돌았다�
     `core/tests/unit/test_paths.py::test_저장소_훅을_직접_걸면_credential_check를_안_묻는다`
 
 자료  해당 없음
+
+---
+
+## D-0486. **Dependabot이 쓴 `HEAD`도 봇이다** — #24를 합친 main이 패치 뽑기로 빨개졌다
+
+- **배경**: Dependabot PR #24(`deps: bump the python group across 1 directory with 15 updates`)를
+  스쿼시로 합친 main에서 `quality`와 `gates-under-load`가 `check_patch --check`로 울었다 —
+  *«`HEAD`를 패치로 못 뽑는다 — 커밋 제목이 `D-XXXX.`로 시작하지 않는다»*.
+
+### 하나. D-0436이 봇을 하나만 알았다
+
+D-0436은 *«우리가 안 쓴 커밋에서는 뽑기라는 물음 자체가 성립하지 않는다»*고 정했고 봇을
+`github-actions[bot]`(papers) 하나로 셌다. Dependabot PR을 스쿼시하면 작성자는
+`dependabot[bot]`이다. 부모가 하나라 `merged_head`도 못 잡고, `ours()`가 참이 되어 뽑기가
+돌았다. **D-0480이 막은 자리(잎을 직접 집기)가 아니다** — 가드는 `ours()` 하나 그대로이고,
+그 안의 봇 목록이 짧았다.
+
+### 둘. 바꾼 것
+
+- `check_patch.BOTS = (BOT, "dependabot[bot]")`. `bot_head()`가 작성자를 그 목록과 맞댄다.
+  `BOT`은 그대로 둔다 — papers 워크플로와 대조하는 시험(D-0043)이 그것을 본다.
+- 건너뜀 줄에 봇 목록을 찍는다.
+- 시험: 실물 git 저장소에 작성자 셋(`dependabot[bot]` · `github-actions[bot]` · `fox`)으로 커밋하고
+  `bot_head()`를 읽힌다. 고치기 전 코드에서 Dependabot 경우가 운다(실측).
+
+- **결과**: 상수 하나 · 비교 한 줄 · 시험 셋.
+- **남기는 것**: 같은 실패가 `gates-under-load`에서 넷으로 찍힌 것은 같은 원인의 반복이다 —
+  부하 관문이 `check_patch`를 네 번 돌린다. 이 커밋이 들어가면 main의 `HEAD`가 다시 우리
+  패치라 둘 다 지나간다.
+- **이 수는 내 컨테이너에서 쟀다. 리전에서 잰 것이 아니다.**
+
+재현
+    cd core && uv run pytest tests/unit/test_patch_gate.py -k Dependabot -q
+
+강제자
+    `core/tests/unit/test_patch_gate.py::test_Dependabot이_쓴_HEAD도_봇이다`
+
+자료  해당 없음

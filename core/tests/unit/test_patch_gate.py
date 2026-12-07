@@ -549,6 +549,38 @@ def test_봇_이름이_워크플로와_같다() -> None:
     assert f'git config user.name  "{CHECKER.BOT}"' in flow
 
 
+@pytest.mark.parametrize(
+    ("author", "bot"),
+    [("dependabot[bot]", True), ("github-actions[bot]", True), ("fox", False)],
+)
+def test_Dependabot이_쓴_HEAD도_봇이다(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, author: str, bot: bool
+) -> None:
+    """**#24를 스쿼시로 합친 main이 빨개졌다** (D-0486). 실물 git으로 작성자를 읽힌다."""
+    env = {"GIT_CONFIG_GLOBAL": "/dev/null", "HOME": str(tmp_path), "PATH": os.environ["PATH"]}
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, env=env)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            f"user.name={author}",
+            "-c",
+            "user.email=x@y",
+            "commit",
+            "-q",
+            "--allow-empty",
+            "-m",
+            "deps: bump the python group (#24)",
+        ],
+        cwd=tmp_path,
+        check=True,
+        env=env,
+    )
+    monkeypatch.setattr(CHECKER, "ROOT", tmp_path)
+
+    assert CHECKER.bot_head() is bot
+
+
 def test_실물_가드는_ours_하나다() -> None:
     """**잎을 집으면 셋째가 올 때 또 깨진다** (D-0436 · D-0480).
 
