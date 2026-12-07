@@ -39285,3 +39285,76 @@ D-0227이 피하려던 칸은 **맥 x86_64**의 demucs 제약이었고, arm64 �
     `core/tests/unit/test_hygiene.py::test_잠금은_도는_곳만_푼다`
 
 자료  해당 없음
+
+---
+
+## D-0484. **맥 빌더의 전제를 `make doctor`가 묻는다** — 손으로 찾은 넷 · `setup`이 맥을 안다 · 월요일 배선은 낡은 main을 쟀다
+
+- **배경**: D-0483을 그의 맥(Apple 실리콘 · macOS 27)에 붙이고 `make check`가 통과했다(커버리지
+  90.13%). 거기까지 **네 가지를 하나씩 터진 뒤에** 찾았다. `make setup`은 WSL만 가정해 패치
+  폴더와 음원 루트를 못 찾았다. 같은 날 정기 `wiring`이 «안 운 배선 3곳»으로 울었다.
+
+### 하나. 전제 넷 — 문서가 아니라 `doctor`에 둔다
+
+| 도구 | 터진 자리 |
+|---|---|
+| Rosetta 2 | `pypandoc-binary` arm64 휠에 든 pandoc이 x86_64다 |
+| bash 4+ | macOS 기본 3.2에 `declare -A`가 없다 (`tools/make_patch.sh` 등) |
+| ffmpeg | 시험이 `PATH`의 ffmpeg를 전제한다 |
+| graphviz 16.1.2 | 렌더러 못 (D-0483) |
+
+문서에 적을지 `doctor`에 넣을지를 그가 물었다. **`doctor`다.** D-0067이 이미 답했다 —
+*«규칙이 없어서가 아니라 확인하는 것이 없어서다.»* 위치 규약도 문서에 있었고 두 기기가 다
+어겼다. 다음 기기를 세울 때 사람이 치는 것은 `make doctor` 하나다.
+
+`builder_tools.builder_findings`가 넷을 본다. ffmpeg · bash · Rosetta는 **고칠 것**(종료 1),
+graphviz는 **적어 둔다** — 리전(GPU) 기기는 제출본을 안 굽기 때문이다. 못은 `proposal_source.py`
+**한 곳에서 읽는다**(D-0043). `make sync`는 이미 `doctor`가 「설치 프로파일」로 보던 것이라 더하지 않았다.
+
+### 둘. `setup`이 맥을 안다
+
+| | WSL | 맥 |
+|---|---|---|
+| 패치 폴더 | `/mnt/c/Users/<사용자>/Downloads` | `~/Downloads` |
+| 음원을 훑는 곳 | `/mnt/*` (C 제외) | `/Volumes/*` (Macintosh HD 제외) · `~/Music` |
+
+`/Volumes/Macintosh HD`는 `/`로 가는 링크라 이름으로 먼저 거른다 — 안 거르면 디스크 전체를
+훑는다. **그의 음원이 어디 있는지는 모른다.** 둘 중 어디에도 없으면 `setup`이 여전히 비워
+두고, `.env`에 손으로 적는다.
+
+### 셋. 월요일 `wiring` — 고칠 것이 없었다
+
+«안 운 배선 3곳»(`render_proposal:docx_text` · `ship:only_flags` · `ship:blocked`)과 «미리 빨간
+시험이 있는 도구 14개»는 **같은 원인**이다. 월요일 09:10 KST 정기 전수가 돈 main은 D-0482만
+들어가 **제출본이 낡은** 판이었다. 그 자리를 겨누는 시험이 이미 빨갰으니 끊어도 더 울 것이
+없었다 — D-0359가 적은 그대로다.
+
+| main | `render_proposal` 미리 빨간 시험 | `docx_text()` 끊음 |
+|---|---|---|
+| D-0482 (제출본 낡음) | 5 | **안 울었다** |
+| D-0483 | **0** | 울었다 (1건) |
+
+(내 컨테이너. 러너는 3이었다 — `dot` 판이 다르다.) 코드는 안 고친다. **D-0483이 들어간 main에서
+`wiring`을 손으로 한 번 돌리면 닫힌다.**
+
+### 넷. `papers/2026-12-07`의 0초 실패 — 못 쟀다
+
+ci · codeql이 **둘 다 0초**에 죽었다. 잡이 한 줄도 안 돌았다는 뜻이고 코드 탓일 수 없다.
+같은 시각(00:10 UTC)에 `wiring` 전수가 72분을 태우고 있었다. 의심은 계정 쪽(Actions 사용량 ·
+지출 한도)이지만 **그 화면을 못 봤다** (GR-0.5). 실패한 잡의 주석 한 줄이 원인을 가른다.
+
+- **결과**: `builder_tools.py` 새 모듈 · `doctor` 한 절 · `paths.default_patch_dir` · 맥 훑기 ·
+  시험 9건.
+- **남기는 것**: 맥 `doctor` 출력을 그의 기기에서 안 봤다. `~/Music`이 아닌 곳(외장 하위 깊은
+  곳 · iCloud)에 음원이 있으면 못 찾는다.
+- **이 수는 내 컨테이너에서 쟀다. 리전에서 잰 것이 아니다.**
+
+재현
+    make doctor
+    cd core && uv run pytest tests/unit/test_builder_tools.py tests/unit/test_paths.py -q
+    gh workflow run wiring.yml
+
+강제자
+    `core/tests/unit/test_builder_tools.py::test_맥의_기본_bash_3판은_고칠_것이다`
+
+자료  해당 없음

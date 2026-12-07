@@ -424,9 +424,9 @@ def _run_setup(args: argparse.Namespace) -> int:
     """
     from hathor.shared.config.paths import (
         PATCH_DIR_ENV,
+        default_patch_dir,
         find_library_candidates,
         parse_dotenv,
-        windows_user_dir,
     )
 
     root = repo_root()
@@ -436,13 +436,12 @@ def _run_setup(args: argparse.Namespace) -> int:
 
     print("기기를 살핀다...\n")
 
-    user = windows_user_dir()
-    patch_value = str(user / "Downloads") if user else ""
-    if user:
-        print(f"윈도우 사용자   {user.name}")
+    patch_dir = default_patch_dir()
+    patch_value = str(patch_dir) if patch_dir else ""
+    if patch_dir:
         print(f"패치 폴더       {patch_value}")
     else:
-        print("윈도우 사용자   찾지 못했다 (WSL이 아닌가?)")
+        print("패치 폴더       찾지 못했다 (WSL이면 윈도우 사용자, 맥이면 ~/Downloads)")
 
     candidates = find_library_candidates()
     library_value = str(candidates[0][0]) if candidates else ""

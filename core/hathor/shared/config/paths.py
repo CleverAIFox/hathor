@@ -27,6 +27,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -225,6 +226,38 @@ def windows_user_dir() -> Path | None:
     return max(candidates)[1]
 
 
+MAC_VOLUMES = Path("/Volumes")
+"""맥의 외장 드라이브 자리. WSL의 `/mnt`에 해당한다 (D-0484)."""
+
+SKIP_MOUNTS = frozenset({"c", "wsl", "wslg", "Macintosh HD", "Macintosh HD - Data", "Recovery"})
+"""훑지 않는 마운트. 시스템 드라이브(C · Macintosh HD — `/`로 가는 링크다)와 WSL 마운트 지점."""
+
+
+def default_patch_dir() -> Path | None:
+    """패치를 받는 폴더. WSL은 윈도우 사용자의 `Downloads`, 맥은 `~/Downloads` (D-0484).
+
+    `setup`이 WSL만 가정해 맥에서 *«윈도우 사용자를 찾지 못했다»*로 비워 두었다.
+    """
+    if sys.platform == "darwin":
+        downloads = Path.home() / "Downloads"
+        return downloads if downloads.is_dir() else None
+    user = windows_user_dir()
+    return user / "Downloads" if user else None
+
+
+def _search_roots(mount_root: Path | None) -> list[Path]:
+    """음원을 찾을 드라이브들. 맥은 `/Volumes`의 외장과 `~/Music`을 본다 (D-0484)."""
+    extra: list[Path] = []
+    if mount_root is None and sys.platform == "darwin":
+        mounts, extra = MAC_VOLUMES, [Path.home() / "Music"]
+    else:
+        mounts = mount_root if mount_root is not None else Path("/mnt")
+    drives: list[Path] = []
+    if mounts.is_dir():
+        drives = [drive for drive in sorted(mounts.iterdir()) if drive.name not in SKIP_MOUNTS]
+    return drives + extra
+
+
 def _count_audio(directory: Path, depth: int, budget: int) -> tuple[int, int]:
     """디렉터리 바로 아래 음원 수와, 하위를 포함한 수를 센다. 예산을 넘기면 멈춘다."""
     import os
@@ -280,14 +313,9 @@ def find_library_candidates(
             except OSError:
                 continue
 
-    mounts = mount_root if mount_root is not None else Path("/mnt")
-    if not mounts.is_dir():
-        return []
-    for drive in sorted(mounts.iterdir()):
-        # C는 시스템 드라이브라 건너뛴다. wsl·wslg는 마운트 지점이다.
-        # **이름으로 거르는 것을 먼저 한다** — 그 쪽은 `stat`이 필요 없다.
-        if drive.name in {"c", "wsl", "wslg"}:
-            continue
+    # 시스템 드라이브와 마운트 지점은 `_search_roots`가 **이름으로 먼저** 거른다 —
+    # 그 쪽은 `stat`이 필요 없다.
+    for drive in _search_roots(mount_root):
         try:
             reachable = drive.is_dir()
         except OSError:

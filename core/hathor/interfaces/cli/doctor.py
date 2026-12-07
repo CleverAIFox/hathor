@@ -321,6 +321,12 @@ def run_doctor(args: argparse.Namespace) -> int:
     if stale.exists():
         check(False, "산출물 위치", str(stale), "루트로 옮긴다: mv core/var var (D-0066)")
 
+    print("\n== 빌더 도구 (D-0484) ==")
+    from hathor.interfaces.cli.builder_tools import builder_findings
+
+    for finding in builder_findings(root):
+        check(finding.ok, finding.label, finding.detail, finding.hint)
+
     print("\n== 환경 프로파일 (D-0068) ==")
     import importlib.util
 

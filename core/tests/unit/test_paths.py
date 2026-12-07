@@ -6,6 +6,7 @@ D-0064와 같은 종류의 사고를 막는다.
 """
 
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -561,3 +562,57 @@ def test_떨어진_드라이브는_후보가_아니다(tmp_path: Path, monkeypat
     monkeypatch.setattr(Path, "is_dir", dead)
 
     assert find_library_candidates(mount_root=tmp_path) == []
+
+
+# ------------------------------------------------ 맥 빌더 (D-0484)
+
+
+@pytest.fixture
+def fake_mac(tmp_path, monkeypatch):
+    """맥인 척한다. `/Volumes`에 시스템 링크와 외장 하나, 홈에 `Downloads`·`Music`."""
+    from hathor.shared.config import paths
+
+    volumes = tmp_path / "Volumes"
+    system = volumes / "Macintosh HD"
+    system.mkdir(parents=True)
+    for index in range(80):
+        (system / f"시스템{index}.mp3").touch()
+    external = volumes / "음원" / "노래"
+    external.mkdir(parents=True)
+    for index in range(120):
+        (external / f"곡{index}.flac").touch()
+    home = tmp_path / "home"
+    (home / "Downloads").mkdir(parents=True)
+    music = home / "Music" / "보관"
+    music.mkdir(parents=True)
+    for index in range(60):
+        (music / f"보관{index}.mp3").touch()
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr(paths, "MAC_VOLUMES", volumes)
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: home))
+    return tmp_path
+
+
+def test_맥에서는_외장과_Music을_훑고_시스템_드라이브는_건너뛴다(fake_mac):
+    """**WSL만 가정해 맥에서 음원 루트가 비었다** (D-0484)."""
+    from hathor.shared.config.paths import find_library_candidates
+
+    found = dict(find_library_candidates())
+    assert found == {
+        fake_mac / "Volumes" / "음원" / "노래": 120,
+        fake_mac / "home" / "Music" / "보관": 60,
+    }
+
+
+def test_맥의_패치_폴더는_홈의_Downloads다(fake_mac):
+    from hathor.shared.config.paths import default_patch_dir
+
+    assert default_patch_dir() == fake_mac / "home" / "Downloads"
+
+
+def test_WSL의_패치_폴더는_윈도우_사용자의_Downloads다(fake_mount, monkeypatch):
+    from hathor.shared.config import paths
+
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setattr(paths, "WINDOWS_USERS_ROOT", fake_mount / "c" / "Users")
+    assert paths.default_patch_dir() == fake_mount / "c" / "Users" / "Fox" / "Downloads"
