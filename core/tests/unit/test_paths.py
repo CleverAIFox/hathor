@@ -616,3 +616,63 @@ def test_WSL의_패치_폴더는_윈도우_사용자의_Downloads다(fake_mount,
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setattr(paths, "WINDOWS_USERS_ROOT", fake_mount / "c" / "Users")
     assert paths.default_patch_dir() == fake_mount / "c" / "Users" / "Fox" / "Downloads"
+
+
+# ------------------------------------------------ 저장소 훅을 직접 건다 (D-0485)
+
+
+def _fake_repo(tmp_path: Path) -> Path:
+    fake = tmp_path / "projects" / "hathor"
+    (fake / "core").mkdir(parents=True)
+    (fake / "docs").mkdir()
+    (fake / "Makefile").write_text("x", encoding="utf-8")
+    (fake / ".env").write_text("", encoding="utf-8")
+    hook = fake / ".githooks" / "pre-commit"
+    hook.parent.mkdir()
+    hook.write_text("#!/bin/sh\n", encoding="utf-8")
+    hook.chmod(0o755)
+    return fake
+
+
+def test_상대_hooksPath는_저장소_루트_기준으로_푼다(tmp_path):
+    """git이 그렇게 푼다. `doctor`는 `core/`에서 돌아 멀쩡한 훅을 「없다」고 찍었다."""
+    from hathor.interfaces.cli.doctor import hooks_folder
+
+    fake = _fake_repo(tmp_path)
+    assert hooks_folder(fake, ".githooks") == (fake / ".githooks", True)
+    assert hooks_folder(fake, str(tmp_path / "global")) == (tmp_path / "global", False)
+
+
+def test_저장소_훅을_직접_걸면_credential_check를_안_묻는다(tmp_path, monkeypatch, capsys):
+    """**맥에서 커밋 검사가 다 도는데 고칠 것 두 건이 떴다** (D-0485)."""
+    from hathor.interfaces.cli import doctor as module
+    from hathor.interfaces.cli.main import main
+
+    fake = _fake_repo(tmp_path)
+    monkeypatch.setattr("hathor.interfaces.cli.doctor.repo_root", lambda: fake)
+    monkeypatch.setattr(
+        module, "_git", lambda root, *args: ".githooks" if args[:2] == ("config", "--get") else None
+    )
+    main(["doctor"])
+    out = capsys.readouterr().out
+    hooks = out[out.index("== 훅") : out.index("== git")]
+    assert "OK  pre-commit" in hooks
+    assert "credential-check" not in hooks
+    assert "훅 도달" not in hooks, "전역 훅이 없는데 「전역 → 저장소」를 찍으면 거짓이다"
+    assert "git이 직접 부른다" in hooks
+
+
+def test_setup은_빈_칸을_채우고_이미_있다고_안_한다(tmp_path, monkeypatch, capsys):
+    """방금 쓴 값을 「이미 있어 두었다」고도 찍었다 (D-0485)."""
+    from hathor.interfaces.cli.main import main
+    from hathor.shared.config import paths
+
+    (tmp_path / ".env").write_text("HATHOR_PATCH_DIR=\nHATHOR_LIBRARY_ROOT=\n", encoding="utf-8")
+    monkeypatch.setattr("hathor.interfaces.cli.main.repo_root", lambda: tmp_path)
+    monkeypatch.setattr(paths, "default_patch_dir", lambda: Path("/받은/폴더"))
+    monkeypatch.setattr(paths, "find_library_candidates", lambda **_: [])
+
+    assert main(["setup"]) == 0
+    out = capsys.readouterr().out
+    assert "HATHOR_PATCH_DIR=/받은/폴더" in (tmp_path / ".env").read_text(encoding="utf-8")
+    assert "이미 있어" not in out

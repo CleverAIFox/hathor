@@ -45,6 +45,18 @@ SENTINEL = "[hathor] pre-commit 체인 진입"
 """탐침이 찾는 줄. **저장소 훅만 찍을 수 있다** — 전역 훅은 이 글자를 모른다."""
 
 
+def hooks_folder(root: Path, configured: str) -> tuple[Path, bool]:
+    """`(폴더, 저장소 훅인가)`. **상대 경로는 git처럼 저장소 루트 기준이다** (D-0485).
+
+    `doctor`는 `core/`에서 돈다. `.githooks`를 그 자리 기준으로 풀어 멀쩡한 훅을
+    「없다」고 찍었다 — 맥에서 커밋 검사가 다 돌고 있는데 고칠 것 두 건이 떴다.
+    """
+    folder = Path(configured).expanduser()
+    if not folder.is_absolute():
+        folder = root / folder
+    return folder, folder.resolve() == (root / ".githooks").resolve()
+
+
 def chain_reaches(folder: Path, root: Path) -> bool | None:
     """전역 훅이 이 저장소의 `.githooks/pre-commit`에 **실제로 닿는가** (D-0440).
 
@@ -248,13 +260,16 @@ def run_doctor(args: argparse.Namespace) -> int:
         bool(hooks_path),
         "hooksPath",
         hooks_path or "미설정",
-        "훅이 안 걸려 있다. `git config --global core.hooksPath ~/.githooks`"
+        "훅이 안 걸려 있다. `git config core.hooksPath .githooks` (D-0485)"
         if not hooks_path
         else "",
     )
     if hooks_path:
-        folder = Path(hooks_path).expanduser()
-        for name in HOOKS:
+        folder, local = hooks_folder(root, hooks_path)
+        # **저장소 훅을 직접 걸면 `credential-check`를 안 묻는다** (D-0485). 전역 훅이
+        # 하던 둘 — 자격증명 검사 · 저장소 훅 호출 — 이 저장소 훅 안에 이미 있다
+        # (`check_secrets`). 전역 훅은 버전 관리가 안 돼 기기를 바꿀 때마다 사라졌다.
+        for name in ("pre-commit",) if local else HOOKS:
             hook = folder / name
             usable = hook.is_file() and os.access(hook, os.X_OK)
             check(
@@ -263,8 +278,10 @@ def run_doctor(args: argparse.Namespace) -> int:
                 str(hook) if hook.exists() else "없다",
                 "파일이 없거나 실행권한이 없다. 훅은 조용히 건너뛰어진다" if not usable else "",
             )
+        if local:
+            print("    도달          저장소 훅을 git이 직접 부른다 — 전역 훅이 없다 (D-0485)")
         # **걸려 있는 것과 닿는 것은 다르다** (D-0440).
-        reached = chain_reaches(folder, root)
+        reached = None if local else chain_reaches(folder, root)
         if reached is not None:
             check(
                 reached,

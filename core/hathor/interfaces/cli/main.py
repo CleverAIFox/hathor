@@ -459,7 +459,7 @@ def _run_setup(args: argparse.Namespace) -> int:
         for key, value in chosen.items()
         if value and (args.force or not current.get(key))
     }
-    skipped = [key for key, value in chosen.items() if value and key in current and not args.force]
+    skipped = [k for k, v in chosen.items() if v and current.get(k) and not args.force]  # D-0485
 
     print()
     if args.dry_run:
