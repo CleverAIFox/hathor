@@ -188,6 +188,79 @@ D-0199는 **WSL에서 31개를 돌려 갚았다.**
 
 ## 4. 읽을 후보
 
+### 훑은 날 2026-12-14
+- 2026-12-11 · 취향 · http://arxiv.org/abs/2612.18832v1
+  VoiceJudge: Human-Aligned Reward Models for Multidimensional Speech Evaluation and Post-
+  Training — An utterance can reproduce the intended words and speaker identity yet sound
+  unnatural
+- 2026-12-10 · 상징 · http://arxiv.org/abs/2612.17787v1
+  Recovering Affective Signals in Baroque Opera: A Comparative Evaluation of Human and LLM
+  Annotation — We investigate whether affective annotations of 18th-century opera aria texts can
+  be predicted from symbolic musical features beyond chance-level
+- 2026-12-10 · 조건부 생성 · http://arxiv.org/abs/2612.17671v1
+  Benchmarking Neural Architectures and Conditioning Strategies for Virtual Analog Modeling of
+  Guitar Overdrive Pedals — Virtual Analog (VA) modeling aims to digitally reproduce the
+  behavior of analog audio devices
+- 2026-12-09 · 표현 · http://arxiv.org/abs/2612.15342v1
+  Tracing Shortcut Cues from Corpus to Decision in Speech Deepfake Detection: Usable Information
+  and Interventions — Speech spoofing detectors are known to exploit the non-speech around an
+  utterance as a shortcut
+- 2026-12-09 · 조건부 생성 · http://arxiv.org/abs/2612.14905v1
+  Target-Conditioned Spatial Audio Reasoning in Multi-Event Scenes — Large audio-language models
+  (LALMs) have advanced rapidly in semantic audio understanding, but still struggle to reason
+  about the spatial properties of queried sound events under interference, especially in multi-
+  event b
+- 2026-12-09 · 취향 · 조건부 생성 · http://arxiv.org/abs/2612.14389v1
+  Xing-Audio Technical Report — We present Xing-Audio, an open speech technology stack for real-
+  world speech understanding and generation, bringing together scalable data infrastructure,
+  large-scale speech resources, specialized models, evaluation fram
+- 2026-12-09 · 평가 · http://arxiv.org/abs/2612.14317v1
+  Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets
+  — Speech generators are usually built on representations chosen for how faithfully they
+  reconstruct audio: acoustic codec tokens or semantic speech tokens
+- 2026-12-08 · 평가 · http://arxiv.org/abs/2612.13907v1
+  VESPA: Voice-flexible Ensemble Separation via Pitch-informed Analysis — Separating individual
+  singers from a vocal ensemble is challenging due to their shared timbre and extensive overlap
+  in pitch and harmonics
+- 2026-12-08 · 표현 · http://arxiv.org/abs/2612.13543v1
+  Not All Audio Counts: Diagnosing and Mitigating the Speech-Nonspeech Gap in Large Audio-
+  Language Models — This paper investigates the uneven utilization of speech and nonspeech
+  (sound and music) audio in large audio-language models (LALMs)
+- 2026-12-08 · 평가 · http://arxiv.org/abs/2612.13797v1
+  A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation —
+  Commercial music source-separation services are widely used for vocal isolation and
+  instrumental extraction, yet standardized evaluations of their performance remain limited
+- 2026-12-08 · 평가 · http://arxiv.org/abs/2612.12344v1
+  StripeAttn: Continuous Temporal Stripes for Training-Free Sparse Attention in Joint Audio-
+  Video Generation — Joint audio-video diffusion transformers have achieved remarkable
+  generation quality, but they suffer from high computational costs
+- 2026-12-07 · 조건부 생성 · 상징 · http://arxiv.org/abs/2612.11981v1
+  PianoPoet: Unifying Piano Transcription and Rendering via Autoregressive Modeling — Piano
+  transcription and rendering connect the acoustic and symbolic domains of music in opposite
+  directions, but models that unify these tasks have historically lagged behind task-specific
+  methods
+- 2026-12-07 · 표현 · http://arxiv.org/abs/2612.12641v1
+  Multimodal Keyword Spotting: The UZH-CL Submission to the MISP 2026 Challenge — We present the
+  UZH-CL system for the MISP 2026 Challenge on open-vocabulary, tri-modal (text, audio, and
+  visual) query-by-example keyword spotting (QEKS)
+- 2026-12-07 · 조건부 생성 · http://arxiv.org/abs/2612.10648v1
+  ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio
+  Generation — Video-to-audio (V2A) generation has recently been extended to accept a reference
+  audio, aiming to synthesize sound that follows the video while resembling the given reference
+- 2026-12-07 · 상징 · http://arxiv.org/abs/2612.10640v1
+  Pikaia Chord: Strictly Causal Cross-Architecture Stereo Transformers for Full-Duplex Turn-
+  Taking — We present Pikaia Chord, a strictly causal, audio-only 48 kHz dual-channel turn-
+  taking system evaluated on both tasks of Sesame TurnBench v1: End-of-Turn (EOT) and
+  Interruption (INT) detection
+- 2026-12-07 · 조건부 생성 · http://arxiv.org/abs/2612.10622v1
+  Which Sounds Should Be Seen? Class-Conditional Audio-Visual Pre-Screening for Speech and Music
+  Models — Pre-screening training data for speech and music generation models requires
+  identifying and localizing four sound classes based on human vocalization and musicality:
+  speech, vocals, instruments, and environmental sound (
+- 2026-12-07 · 조건부 생성 · http://arxiv.org/abs/2612.10275v1
+  One Voice, Unlimited Singing: Zero-Shot Speech-Based Singing Voice Cloning — Zero-shot singing
+  voice cloning aims to synthesize singing in the voice of an unseen speaker from a short
+  reference recording
 ### 훑은 날 2026-12-07
 - 2026-12-04 · 조건부 생성 · http://arxiv.org/abs/2612.06959v1
   ChainSep: Iterative Sound Separation by Leveraging Aggregated Acoustic Information — Text-
