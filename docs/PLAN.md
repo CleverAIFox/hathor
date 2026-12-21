@@ -188,6 +188,48 @@ D-0199는 **WSL에서 31개를 돌려 갚았다.**
 
 ## 4. 읽을 후보
 
+### 훑은 날 2026-12-21
+- 2026-12-18 · 상징 · http://arxiv.org/abs/2612.30933v1
+  Musical Concepts in the Latent Space of Symbolic Music LLMs — Pretrained symbolic-music models
+  output embedding spaces whose geometry may reflect musically meaningful dimensions
+- 2026-12-18 · 표현 · http://arxiv.org/abs/2612.30088v1
+  RAESep: Shaping Latent Representations for Language-Queried Target Sound Extraction —
+  Language-queried target sound extraction aims to recover the sound specified by a natural
+  language query from an audio mixture
+- 2026-12-17 · 조건부 생성 · 상징 · http://arxiv.org/abs/2612.28653v1
+  Music Emotion Recognition Using Interpretable MIDI Features: An Empirical Study of 6,000 XMIDI
+  Files — Background: Music conveys emotions such as joy, sadness and fear, and machine learning
+  can help recognise them for music recommendation, film scoring and music generation
+- 2026-12-17 · 조건부 생성 · 표현 · http://arxiv.org/abs/2612.27694v1
+  Stem Fission: Source Separation Using Pre-learned Embeddings — Music source separation is
+  conventionally formulated as a purely supervised learning problem, where models train on
+  mixtures paired with ground-truth isolated stems
+- 2026-12-16 · 평가 · http://arxiv.org/abs/2612.27650v1
+  Blind audio effects estimation with parameter-domain flow matching — Audio effects are crucial
+  to music production
+- 2026-12-16 · 취향 · http://arxiv.org/abs/2612.26242v1
+  Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search — Music
+  search queries are often ambiguous: "red" could be a song, an album, or an artist, depending
+  on the user's intent
+- 2026-12-15 · 표현 · http://arxiv.org/abs/2612.24481v1
+  Cockatiel Singer: A Unified Song Foundation Model with Attention-Anchored Post-Training — Song
+  generation confronts a gap between representational fidelity and autoregressive reliability
+- 2026-12-15 · 표현 · http://arxiv.org/abs/2612.24056v1
+  From State Frames to Event Intervals: Anchor-Free 1D and 2D Heart Sound Localization with
+  Partial-Span Auditing, Edge Trade-Offs, and Exploratory Systolic Murmur Probing — Portable
+  stethoscopes in community screening record standalone phonocardiogram (PCG) audio without
+  synchronized electrocardiograms
+- 2026-12-14 · 취향 · http://arxiv.org/abs/2612.22396v1
+  HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic,
+  Programmable, and Interactive Worlds — Video-generation intelligence depends not only on
+  visual fidelity, but on faithful physical dynamics and causal consequences
+- 2026-12-13 · 표현 · http://arxiv.org/abs/2612.20888v2
+  ReplayBench: Can Audio Large Language Models Detect Speech Deepfakes and Replay Attacks? —
+  Audio large language models (ALLMs) enable real-time, full-duplex dialogue
+- 2026-12-13 · 표현 · http://arxiv.org/abs/2612.20515v1
+  Learning Spectrally Expressive Music Representations through Frequency-Dependent and
+  Structure-Preserving Spectrogram Modeling — Music representation learning is fundamental to
+  both music compression and generation
 ### 훑은 날 2026-12-14
 - 2026-12-11 · 취향 · http://arxiv.org/abs/2612.18832v1
   VoiceJudge: Human-Aligned Reward Models for Multidimensional Speech Evaluation and Post-
