@@ -188,6 +188,97 @@ D-0199는 **WSL에서 31개를 돌려 갚았다.**
 
 ## 4. 읽을 후보
 
+### 훑은 날 2026-12-28
+- 2026-12-24 · 조건부 생성 · http://arxiv.org/abs/2612.41009v1
+  Creating Music as a Go Player: a Process Reward Model of Music Generation — Evaluating and
+  aligning music generation systems remains challenged by the gap between static, outcome-level
+  labels and the intrinsically dynamic, process-dependent nature of musical quality
+- 2026-12-24 · 조건부 생성 · http://arxiv.org/abs/2612.40640v1
+  ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation — We present ACE Music v1
+  Flash, a text-to-song model that (1) stays small enough for consumer devices without giving up
+  model depth, and (2) streams audio long before the full song is generated
+- 2026-12-24 · 표현 · http://arxiv.org/abs/2612.40546v1
+  Pretraining Objective, Not Input Representation, Shapes Item-Level Severity Classification of
+  Korean Articulation Disorders from Few Speakers — Clinical speech corpora rarely include more
+  than a few dozen speakers, so automatic assessment of speech sound disorders depends on what a
+  model brings from pretraining
+- 2026-12-23 · 취향 · 조건부 생성 · http://arxiv.org/abs/2612.38703v1
+  End-to-end Streaming Speaker-Attributed ASR for Continuous Audio — Speaker-attributed
+  automatic speech recognition (SA-ASR) on continuous audio must answer "who spoke what and
+  when" as the audio arrives: transcribing overlapping speech, attributing every word to a
+  speaker, and keeping t
+- 2026-12-23 · 조건부 생성 · http://arxiv.org/abs/2612.38633v1
+  VOX: Language Models Speak in Waveforms — Across generative modalities, a foundational
+  question is re-emerging: must generative models rely on lossy tokenizers and separate
+  decoders, or can they operate directly in raw signal space? While pixel-space vision mode
+- 2026-12-23 · 취향 · http://arxiv.org/abs/2612.38581v1
+  ExpCritic: A Human-Aligned Judge Model for Speech Expressiveness via Bidirectional Synthetic
+  Preference Augmentation — Reinforcement learning (RL) post-training can effectively align
+  text-to-speech with human preferences, yet extending it to speech expressiveness leaves two
+  open questions: can we automatically construct expressiveness pr
+- 2026-12-23 · 조건부 생성 · http://arxiv.org/abs/2612.38242v1
+  ReSpecMo: Retrieval Spec-Motion guided for Piano Hand Motion Generation — 3D piano hand motion
+  generation is crucial for AI-based piano coaching, as it provides intuitive playing guidance
+  through realistic visualization of hand gestures and finger movements
+- 2026-12-22 · 상징 · http://arxiv.org/abs/2612.37858v1
+  SIMAP: A Large-Scale Sample-Based Instrument Dataset — We introduce the SIMAP dataset,
+  comprising 97,494 sample-based, MIDI-controlled instruments and labels, together with a Python
+  synthesis interface for fast audio rendering
+- 2026-12-22 · 조건부 생성 · http://arxiv.org/abs/2612.37562v1
+  AnyEnhance2: Controlling Generative Freedom for Faithful and Universal Audio Restoration —
+  Universal audio restoration aims to recover speech, singing, and music from diverse and
+  compounded degradations with a single model
+- 2026-12-22 · 취향 · http://arxiv.org/abs/2612.37037v1
+  Preference-Optimised Music Mastering under Degradation Chains — Music reaches listeners
+  through production, re-recording and distribution stages, and degradations accumulate along
+  the way, several at once and in order
+- 2026-12-22 · 조건부 생성 · http://arxiv.org/abs/2612.36760v1
+  FineCtrl-TTS: Fine-Grained Evaluation and Control for Customer-Service Speech Synthesis —
+  Customer-service TTS requires natural, speaker-consistent speech, role-appropriate styles,
+  controllable non-verbal events, and realistic dialogue delivery
+- 2026-12-22 · 조건부 생성 · http://arxiv.org/abs/2612.36346v2
+  Sound Follows Contact: Streaming Audio-Visual Generation with Contact-Aware State Grounding —
+  Streaming audio-visual generation requires sound events to align with their corresponding
+  visual causes
+- 2026-12-21 · 조건부 생성 · 평가 · http://arxiv.org/abs/2612.34637v2
+  Pretraining-free End-to-End Blind Guitar Effect Cloning via Hyper-Networks — Guitar effects
+  shape the sound of electric guitars and have played an important role in many genres of
+  popular music
+- 2026-12-21 · 조건부 생성 · http://arxiv.org/abs/2612.34278v1
+  Repulsive Guidance for Memorization Mitigation in Text-to-Music Diffusion Models — Recent
+  progress in text-to-music generation has enabled high-quality audio synthesis from natural
+  language prompts
+- 2026-12-21 · 조건부 생성 · 평가 · http://arxiv.org/abs/2612.34273v1
+  MuseGran: Multi-Granularity Conditioning with Music-Aware Position Encoding for Long-Form
+  Music Generation — Controllable music generation has progressed beyond global text
+  conditioning toward fine-grained temporal control, yet unified multi-granularity control
+  remains underexplored for long-form instrumental music
+- 2026-12-21 · 조건부 생성 · http://arxiv.org/abs/2612.34078v1
+  DragAV: Motion-Controllable Joint Audio-Video Generation — We present DragAV, a motion-control
+  framework for joint audio-video generation
+- 2026-12-20 · 표현 · http://arxiv.org/abs/2612.33695v1
+  Encode, Mix, then Read: An Adapted Token-Pruning Strategy for Encoder-Free Omnimodal LLMs —
+  Encoder-free omnimodal models use a shared model for audio-visual representation learning and
+  language processing
+- 2026-12-20 · 표현 · http://arxiv.org/abs/2612.33448v1
+  GeneralMark: Residual-Guided Temporal Representation Learning for Generalized Audio Watermark
+  Attribution — Audio watermarking has emerged as an important approach for content provenance,
+  yet existing audio watermarking methods typically rely on method-specific detectors and
+  therefore assume that the watermarking algorithm is
+- 2026-12-20 · 조건부 생성 · http://arxiv.org/abs/2612.33421v1
+  Large-scale Unified Integration and Structural Archive of Solid-State Electrolyte Databases
+  Enabled by Retrieval-Augmented Generation (RAG) — The development of solid-state electrolytes
+  (SSEs) is increasingly driven by data-centric screening and machine-learning approaches, yet
+  the experimental conductivity record remains difficult to reuse at scale because it
+- 2026-12-20 · 표현 · http://arxiv.org/abs/2612.33049v1
+  MUUNE: Towards Fine-Grained Full-Song Music Retrieval with Multimodal Large Language Models —
+  Music retrieval requires correspondence between complete songs and diverse linguistic
+  expressions, together with recognition of multiple levels of musical attributes, including
+  style, instrumentation, vocals and music th
+- 2026-12-20 · 취향 · 조건부 생성 · http://arxiv.org/abs/2612.32933v1
+  Reinforcement Learning for Music Generation with Pairwise Reward Modeling — Reinforcement
+  learning for text-to-music generation requires rewards that reflect both alignment with the
+  input text and perceptual quality
 ### 훑은 날 2026-12-21
 - 2026-12-18 · 상징 · http://arxiv.org/abs/2612.30933v1
   Musical Concepts in the Latent Space of Symbolic Music LLMs — Pretrained symbolic-music models
